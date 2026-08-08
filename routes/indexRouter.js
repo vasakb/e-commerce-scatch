@@ -23,9 +23,32 @@ const userModel=require('../models/user.js');
 */
 
 router.get("/",(req,res)=>{
+
+    /*req={
+        method:GET,
+        headers:{---},
+        body:{},
+        url:"/",
+        session:{
+            flash:{
+                error:["user does not exist"]
+            }
+        }
+    }*/
+    
     const error=req.flash("error");
-    res.render("index",{error:error});
+    res.render("index.ejs",{error:error});
 });
+
+router.get("/account",(req,res)=>{
+    /*req={
+        method:GET,
+        headers:{----},
+        url:"/account",
+        body:{}
+    }*/
+    res.render("account.ejs")
+})
 
 
 router.get("/shop",isLoggedIn,async(req,res)=>{
@@ -76,7 +99,6 @@ router.get("/addtocart/:productid",isLoggedIn,async(req,res)=>{
 })
 
 
-
 router.get("/cart",isLoggedIn,async(req,res)=>{
 
     /*req={
@@ -117,6 +139,10 @@ router.get("/cart",isLoggedIn,async(req,res)=>{
     //now sum_amt_without_discount , sum_amt_with_discount and Total_amount should be sent to cart.ejs
     res.render("cart.ejs",{user:user,sum_amt_without_discount:sum_amt_without_discount,sum_amt_with_discount:sum_amt_with_discount,Total_amount:Total_amount});
 
+})
+
+router.get("/contact",(req,res)=>{
+    res.render("contact.ejs");
 })
 
 router.get("/increasequantity/:prodid",isLoggedIn,async(req,res)=>{
@@ -332,6 +358,11 @@ router.get("/searchproduct",async(req,res)=>{
         products:products_tobe_displayed,
         sucess:sucess
     })
+})
+
+router.get("/logout",(req,res)=>{
+    req.cookies.token="";
+    res.redirect("/");
 })
 
 

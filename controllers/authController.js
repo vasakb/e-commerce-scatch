@@ -34,7 +34,7 @@ module.exports.createUser= async (req,res)=>{
                 //create and send a cookie
                 let token=generateToken(user);
                 res.cookie("token",token);
-                res.send("user created sucessfully!!!");
+                req.flash("user created sucessfully!!!");
             })
 
         })
@@ -52,7 +52,7 @@ module.exports.userLogin=async (req,res)=>{
     let user = await userModel.findOne({email:req.body.email});
 
     if(!user){
-        res.flash("user does not exist please create an account!!!");
+        req.flash("error","user does not exist please create an account!!!");
         return res.redirect("/");
     }
     else{
@@ -64,7 +64,8 @@ module.exports.userLogin=async (req,res)=>{
                 res.redirect("/shop");
             }
             else{
-                res.send("you cannot login")
+                req.flash("error","you cannot login wrong password!!");
+                return res.redirect("/")
             }
         })
     }

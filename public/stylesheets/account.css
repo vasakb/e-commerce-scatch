@@ -1,0 +1,511 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins",sans-serif;
+}
+
+body{
+    background:#f5f7fb;
+    color:#242424;
+}
+
+
+/* =====================================================
+   MAIN PAGE
+===================================================== */
+
+.account-page{
+    min-height:100vh;
+    display:flex;
+}
+
+
+/* =====================================================
+   LEFT SIDE
+===================================================== */
+
+.account-left{
+    width:45%;
+    min-height:100vh;
+
+    background:linear-gradient(
+        145deg,
+        #4f8ef7,
+        #665fe5,
+        #8b5cf6
+    );
+
+    padding:55px 70px;
+
+    display:flex;
+    flex-direction:column;
+
+    position:relative;
+    overflow:hidden;
+}
+
+
+/* =====================================================
+   LOGO
+===================================================== */
+
+.account-brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.account-logo{
+    width:48px;
+    height:48px;
+}
+
+.account-logo svg{
+    width:48px;
+    height:48px;
+    display:block;
+}
+
+.account-brand h1{
+    color:#fff;
+    font-size:30px;
+    font-weight:700;
+    letter-spacing:-.5px;
+}
+
+
+/* =====================================================
+   LEFT MESSAGE
+===================================================== */
+
+.account-message{
+    margin-top:180px;
+    max-width:430px;
+    color:#fff;
+}
+
+.account-message p{
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:2px;
+    margin-bottom:18px;
+    opacity:.85;
+}
+
+.account-message h2{
+    font-size:46px;
+    line-height:1.15;
+    font-weight:600;
+    letter-spacing:-1px;
+    margin-bottom:22px;
+}
+
+.account-message span{
+    display:block;
+    max-width:390px;
+
+    font-size:15px;
+    line-height:1.8;
+    font-weight:300;
+
+    opacity:.9;
+}
+
+
+/* =====================================================
+   RIGHT SIDE
+===================================================== */
+
+.account-right{
+    width:55%;
+    min-height:100vh;
+
+    background:#fff;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:40px;
+}
+
+
+/* =====================================================
+   FORM CONTAINER
+===================================================== */
+
+.account-box{
+    width:100%;
+    max-width:420px;
+}
+
+
+/* =====================================================
+   HEADING
+===================================================== */
+
+.account-heading{
+    margin-bottom:30px;
+}
+
+.account-heading h2{
+    font-size:28px;
+    font-weight:600;
+
+    color:#242424;
+
+    margin-bottom:8px;
+}
+
+.account-heading p{
+    color:#777;
+    font-size:14px;
+}
+
+
+/* =====================================================
+   INPUT GROUP
+===================================================== */
+
+.account-field{
+    margin-bottom:20px;
+}
+
+.account-field label{
+    display:block;
+
+    font-size:14px;
+    font-weight:500;
+
+    color:#333;
+
+    margin-bottom:8px;
+}
+
+
+/* =====================================================
+   INPUT
+===================================================== */
+
+.account-input{
+    width:100%;
+    height:50px;
+
+    border:1px solid #ddd;
+    border-radius:9px;
+
+    display:flex;
+    align-items:center;
+
+    padding:0 15px;
+
+    background:#fff;
+
+    transition:.25s;
+}
+
+.account-input:focus-within{
+    border-color:#6c63ff;
+
+    box-shadow:
+        0 0 0 3px rgba(108,99,255,.09);
+}
+
+.account-input i{
+    width:25px;
+
+    color:#888;
+
+    font-size:15px;
+}
+
+.account-input input{
+    width:100%;
+    height:100%;
+
+    border:none;
+    outline:none;
+
+    background:transparent;
+
+    font-size:14px;
+    color:#222;
+}
+
+.account-input input::placeholder{
+    color:#aaa;
+}
+
+
+/* =====================================================
+   LOGIN OPTIONS
+===================================================== */
+
+.account-options{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin:5px 0 25px;
+
+    font-size:13px;
+}
+
+.account-options label{
+    display:flex;
+    align-items:center;
+    gap:7px;
+
+    color:#666;
+}
+
+.account-options input{
+    accent-color:#665de4;
+}
+
+.account-options a{
+    text-decoration:none;
+    color:#6259dc;
+    font-weight:500;
+}
+
+.account-options a:hover{
+    text-decoration:underline;
+}
+
+
+/* =====================================================
+   BUTTON
+===================================================== */
+
+.account-button{
+    width:100%;
+    height:50px;
+
+    border:none;
+    border-radius:9px;
+
+    background:#635bdf;
+    color:#fff;
+
+    font-size:15px;
+    font-weight:500;
+
+    cursor:pointer;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    gap:10px;
+
+    transition:.25s;
+}
+
+.account-button:hover{
+    background:#5148d0;
+    transform:translateY(-1px);
+}
+
+.account-button i{
+    font-size:13px;
+}
+
+
+/* =====================================================
+   REGISTER / LOGIN TEXT
+===================================================== */
+
+.account-bottom{
+    text-align:center;
+    margin-top:24px;
+}
+
+.account-bottom p{
+    font-size:13px;
+    color:#777;
+}
+
+.account-bottom a{
+    color:#5d55d8;
+
+    text-decoration:none;
+
+    font-weight:500;
+
+    margin-left:3px;
+}
+
+.account-bottom a:hover{
+    text-decoration:underline;
+}
+
+
+/* =====================================================
+   DIVIDER
+===================================================== */
+
+.account-divider{
+    display:flex;
+    align-items:center;
+
+    gap:15px;
+
+    margin:27px 0;
+}
+
+.account-divider::before,
+.account-divider::after{
+    content:"";
+
+    flex:1;
+
+    height:1px;
+
+    background:#e8e8e8;
+}
+
+.account-divider span{
+    font-size:11px;
+    color:#aaa;
+    font-weight:500;
+}
+
+
+/* =====================================================
+   CONTINUE SHOPPING
+===================================================== */
+
+.account-shop{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    gap:8px;
+
+    color:#555;
+
+    text-decoration:none;
+
+    font-size:13px;
+
+    transition:.2s;
+}
+
+.account-shop:hover{
+    color:#635bdf;
+}
+
+.account-shop i{
+    font-size:12px;
+}
+
+
+/* =====================================================
+   CREATE ACCOUNT
+===================================================== */
+
+.create-box .account-heading{
+    margin-bottom:25px;
+}
+
+.create-box .account-field{
+    margin-bottom:17px;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media(max-width:900px){
+
+    .account-left{
+        width:40%;
+        padding:40px;
+    }
+
+    .account-right{
+        width:60%;
+    }
+
+    .account-message{
+        margin-top:150px;
+    }
+
+    .account-message h2{
+        font-size:38px;
+    }
+
+}
+
+
+@media(max-width:700px){
+
+    .account-page{
+        display:block;
+    }
+
+    .account-left{
+        width:100%;
+        min-height:auto;
+        height:280px;
+
+        padding:30px;
+    }
+
+    .account-message{
+        margin-top:35px;
+    }
+
+    .account-message h2{
+        font-size:30px;
+    }
+
+    .account-message span{
+        display:none;
+    }
+
+    .account-message p{
+        margin-bottom:10px;
+    }
+
+    .account-right{
+        width:100%;
+        min-height:auto;
+
+        padding:40px 25px;
+    }
+
+}
+
+
+@media(max-width:450px){
+
+    .account-left{
+        height:250px;
+        padding:25px;
+    }
+
+    .account-brand h1{
+        font-size:26px;
+    }
+
+    .account-message h2{
+        font-size:27px;
+    }
+
+    .account-right{
+        padding:35px 20px;
+    }
+
+    .account-heading h2{
+        font-size:25px;
+    }
+
+    .account-options{
+        font-size:12px;
+    }
+
+}

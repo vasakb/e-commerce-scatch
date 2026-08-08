@@ -1,0 +1,780 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Outfit",sans-serif;
+}
+
+body{
+    background:#f8f8fc;
+    color:#252538;
+}
+
+
+/* =====================================================
+   NAVBAR
+===================================================== */
+
+nav{
+    height:82px;
+
+    background:#ffffff;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 65px;
+
+    border-bottom:1px solid #eeeeF6;
+
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+
+/* =====================================================
+   LOGO
+===================================================== */
+
+.contact-logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.contact-logo svg{
+    width:46px;
+    height:46px;
+}
+
+.contact-logo h2{
+    font-size:31px;
+    font-weight:700;
+    color:#252538;
+    letter-spacing:-.8px;
+}
+
+
+/* =====================================================
+   NAV LINKS
+===================================================== */
+
+.contact-nav{
+    display:flex;
+    align-items:center;
+    gap:40px;
+}
+
+.contact-nav a{
+    text-decoration:none;
+
+    color:#55556a;
+
+    font-size:17px;
+    font-weight:500;
+
+    transition:.25s;
+}
+
+.contact-nav a:hover,
+.contact-nav a.active{
+    color:#6c63ff;
+}
+
+
+/* =====================================================
+   ACCOUNT
+===================================================== */
+
+.account-link{
+    text-decoration:none;
+
+    color:#39394d;
+
+    display:flex;
+    align-items:center;
+    gap:9px;
+
+    font-size:16px;
+    font-weight:500;
+
+    padding:11px 17px;
+
+    border:1px solid #e4e3f2;
+    border-radius:9px;
+
+    transition:.25s;
+}
+
+.account-link:hover{
+    color:#6c63ff;
+    border-color:#6c63ff;
+}
+
+
+/* =====================================================
+   MAIN CONTACT AREA
+===================================================== */
+
+.contact-page{
+
+    max-width:1250px;
+
+    min-height:680px;
+
+    margin:0 auto;
+
+    padding:75px 45px;
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    align-items:center;
+
+    gap:80px;
+}
+
+
+/* =====================================================
+   LEFT CONTENT
+===================================================== */
+
+.contact-content{
+    padding-bottom:20px;
+}
+
+
+/* =====================================================
+   LABEL
+===================================================== */
+
+.contact-label{
+
+    display:inline-block;
+
+    color:#6c63ff;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    letter-spacing:2.5px;
+
+    margin-bottom:22px;
+}
+
+
+/* =====================================================
+   MAIN HEADING
+===================================================== */
+
+.contact-content h1{
+
+    font-size:64px;
+
+    line-height:1.05;
+
+    font-weight:600;
+
+    letter-spacing:-2px;
+
+    color:#27273b;
+
+    margin-bottom:28px;
+}
+
+.contact-content h1 span{
+    color:#6c63ff;
+}
+
+
+/* =====================================================
+   DESCRIPTION
+===================================================== */
+
+.contact-description{
+
+    max-width:560px;
+
+    color:#77778a;
+
+    font-size:19px;
+
+    line-height:1.8;
+
+    margin-bottom:45px;
+}
+
+
+/* =====================================================
+   CONTACT INFO
+===================================================== */
+
+.contact-info{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:26px;
+}
+
+
+.info-item{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+}
+
+
+.info-icon{
+
+    width:54px;
+    height:54px;
+
+    border-radius:14px;
+
+    background:#eeecff;
+
+    color:#6c63ff;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    font-size:20px;
+
+    flex-shrink:0;
+}
+
+
+.info-item h3{
+
+    font-size:18px;
+
+    font-weight:600;
+
+    color:#303044;
+
+    margin-bottom:5px;
+}
+
+
+.info-item p{
+
+    font-size:16px;
+
+    color:#858596;
+
+    line-height:1.5;
+}
+
+
+/* =====================================================
+   SOCIAL
+===================================================== */
+
+.contact-social{
+
+    margin-top:42px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:20px;
+}
+
+
+.contact-social > p{
+
+    font-size:16px;
+
+    color:#77778a;
+
+    font-weight:500;
+}
+
+
+.contact-social > div{
+
+    display:flex;
+
+    gap:11px;
+}
+
+
+.contact-social a{
+
+    width:40px;
+    height:40px;
+
+    border-radius:50%;
+
+    background:#ffffff;
+
+    border:1px solid #e5e3f2;
+
+    color:#68627f;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    text-decoration:none;
+
+    font-size:16px;
+
+    transition:.25s;
+}
+
+
+.contact-social a:hover{
+
+    background:#6c63ff;
+
+    color:#ffffff;
+
+    border-color:#6c63ff;
+
+    transform:translateY(-3px);
+}
+
+
+/* =====================================================
+   RIGHT IMAGE AREA
+===================================================== */
+
+.contact-visual{
+
+    position:relative;
+
+    height:550px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+}
+
+
+/* =====================================================
+   LARGE CIRCLE
+===================================================== */
+
+.visual-circle{
+
+    position:absolute;
+
+    width:430px;
+    height:430px;
+
+    border-radius:50%;
+
+    background:#eeecff;
+
+    z-index:0;
+}
+
+
+/* =====================================================
+   SMALL DECORATION
+===================================================== */
+
+.visual-small-circle{
+
+    position:absolute;
+
+    width:100px;
+    height:100px;
+
+    border-radius:50%;
+
+    background:#dcd7ff;
+
+    top:40px;
+    right:45px;
+
+    z-index:0;
+}
+
+
+/* =====================================================
+   BAG
+===================================================== */
+
+.contact-visual img{
+
+    position:relative;
+
+    z-index:2;
+
+    width:470px;
+
+    max-width:95%;
+
+    height:470px;
+
+    object-fit:contain;
+
+    display:block;
+
+    filter:drop-shadow(
+        0 28px 28px rgba(45,42,80,.16)
+    );
+
+    transition:.4s;
+}
+
+
+.contact-visual img:hover{
+
+    transform:scale(1.035) translateY(-5px);
+}
+
+
+/* =====================================================
+   IMAGE LABEL
+===================================================== */
+
+.visual-card{
+
+    position:absolute;
+
+    z-index:4;
+
+    bottom:40px;
+
+    left:20px;
+
+    background:#ffffff;
+
+    padding:17px 21px;
+
+    border-radius:14px;
+
+    box-shadow:
+        0 12px 30px rgba(38,36,70,.12);
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+}
+
+
+.visual-dot{
+
+    width:10px;
+    height:10px;
+
+    background:#6c63ff;
+
+    border-radius:50%;
+
+    flex-shrink:0;
+}
+
+
+.visual-card strong{
+
+    display:block;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    color:#303044;
+
+    margin-bottom:3px;
+}
+
+
+.visual-card p{
+
+    font-size:13px;
+
+    color:#8a8a9a;
+}
+
+
+/* =====================================================
+   BOTTOM FEATURES
+===================================================== */
+
+.contact-bottom{
+
+    max-width:1150px;
+
+    margin:0 auto 50px;
+
+    padding:25px 35px;
+
+    background:#ffffff;
+
+    border:1px solid #ecebf4;
+
+    border-radius:16px;
+
+    display:flex;
+
+    justify-content:space-around;
+
+    align-items:center;
+
+    box-shadow:
+        0 8px 25px rgba(40,38,70,.05);
+}
+
+
+.contact-bottom div{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    color:#676779;
+
+    font-size:16px;
+
+    font-weight:500;
+}
+
+
+.contact-bottom i{
+
+    color:#6c63ff;
+
+    font-size:19px;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media(max-width:950px){
+
+    nav{
+        padding:0 30px;
+    }
+
+    .contact-nav{
+        gap:25px;
+    }
+
+    .contact-page{
+
+        grid-template-columns:1fr;
+
+        gap:45px;
+
+        padding:60px 30px;
+    }
+
+    .contact-content{
+        text-align:center;
+    }
+
+    .contact-description{
+        margin-left:auto;
+        margin-right:auto;
+    }
+
+    .contact-info{
+        align-items:center;
+    }
+
+    .contact-social{
+        justify-content:center;
+    }
+
+    .contact-visual{
+        height:480px;
+    }
+
+    .contact-bottom{
+        margin-left:25px;
+        margin-right:25px;
+    }
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width:650px){
+
+    nav{
+
+        height:auto;
+
+        padding:15px 20px;
+
+        flex-wrap:wrap;
+
+        gap:15px;
+    }
+
+    .contact-nav{
+
+        width:100%;
+
+        justify-content:center;
+
+        order:3;
+
+        gap:20px;
+    }
+
+    .contact-nav a{
+        font-size:14px;
+    }
+
+    .contact-logo h2{
+        font-size:27px;
+    }
+
+    .account-link{
+        font-size:14px;
+        padding:9px 13px;
+    }
+
+    .contact-page{
+
+        padding:50px 22px;
+    }
+
+    .contact-content h1{
+
+        font-size:48px;
+
+        letter-spacing:-1.2px;
+    }
+
+    .contact-label{
+        font-size:14px;
+    }
+
+    .contact-description{
+
+        font-size:17px;
+
+        line-height:1.7;
+    }
+
+    .info-item{
+        gap:15px;
+    }
+
+    .info-icon{
+        width:50px;
+        height:50px;
+        font-size:18px;
+    }
+
+    .info-item h3{
+        font-size:17px;
+    }
+
+    .info-item p{
+        font-size:15px;
+    }
+
+    .contact-social > p{
+        font-size:15px;
+    }
+
+    .visual-circle{
+
+        width:320px;
+        height:320px;
+    }
+
+    .contact-visual img{
+
+        width:370px;
+        height:370px;
+    }
+
+    .visual-small-circle{
+
+        width:70px;
+        height:70px;
+
+        right:15px;
+    }
+
+    .visual-card{
+
+        left:5px;
+        bottom:25px;
+    }
+
+    .contact-bottom{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        gap:20px;
+
+        padding:25px;
+    }
+
+    .contact-bottom div{
+        font-size:15px;
+    }
+}
+
+
+/* =====================================================
+   VERY SMALL DEVICES
+===================================================== */
+
+@media(max-width:400px){
+
+    .contact-content h1{
+
+        font-size:42px;
+    }
+
+    .contact-description{
+
+        font-size:16px;
+    }
+
+    .contact-visual{
+
+        height:400px;
+    }
+
+    .visual-circle{
+
+        width:280px;
+        height:280px;
+    }
+
+    .contact-visual img{
+
+        width:320px;
+        height:320px;
+    }
+
+    .contact-bottom div{
+        font-size:14px;
+    }
+}

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Scatch | Login</title>
+
+    <link rel="stylesheet" href="/stylesheets/account.css">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <div class="account-page">
+
+        <!-- LEFT SIDE -->
+
+        <div class="account-left">
+
+            <div class="account-brand">
+
+                <div class="account-logo">
+
+                    <svg viewBox="0 0 120 120">
+
+                        <defs>
+
+                            <linearGradient
+                                id="accountGradient"
+                                x1="0%"
+                                y1="0%"
+                                x2="100%"
+                                y2="100%">
+
+                                <stop
+                                    offset="0%"
+                                    stop-color="#4F8EF7"/>
+
+                                <stop
+                                    offset="100%"
+                                    stop-color="#8B5CF6"/>
+
+                            </linearGradient>
+
+                        </defs>
+
+                        <rect
+                            x="18"
+                            y="28"
+                            width="84"
+                            height="72"
+                            rx="18"
+                            fill="url(#accountGradient)"
+                        />
+
+                        <path
+                            d="M38 38 C38 15 82 15 82 38"
+                            stroke="#312E81"
+                            stroke-width="6"
+                            fill="none"
+                            stroke-linecap="round"
+                        />
+
+                        <text
+                            x="60"
+                            y="78"
+                            text-anchor="middle"
+                            font-size="44"
+                            fill="white"
+                            font-family="Poppins"
+                            font-weight="700">
+
+                            S
+
+                        </text>
+
+                    </svg>
+
+                </div>
+
+                <h1>Scatch</h1>
+
+            </div>
+
+
+            <div class="account-message">
+
+                <p>WELCOME TO SCATCH</p>
+
+                <h2>
+                    Your style.<br>
+                    Your collection.
+                </h2>
+
+                <span>
+                    Discover handbags designed to
+                    complement your everyday style.
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+
+        <div class="account-right">
+
+            <div class="account-box">
+
+                <div class="account-heading">
+
+                    <h2>Welcome back</h2>
+
+                    <p>
+                        Sign in to continue to your account.
+                    </p>
+
+                </div>
+
+
+                <form action="/users/login" method="POST">
+
+                    <div class="account-field">
+
+                        <label>Email Address</label>
+
+                        <div class="account-input">
+
+                            <i class="fa-regular fa-envelope"></i>
+
+                            <input
+                                type="email"
+                                name="email"
+                                placeholder="Enter your email"
+                                required>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="account-field">
+
+                        <label>Password</label>
+
+                        <div class="account-input">
+
+                            <i class="fa-solid fa-lock"></i>
+
+                            <input
+                                type="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                required>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="account-options">
+
+                        <label>
+                            <input
+                                type="checkbox"
+                                name="remember">
+
+                            Remember me
+                        </label>
+
+                        <a href="#">
+                            Forgot password?
+                        </a>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="account-button">
+
+                        Sign In
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </button>
+
+                </form>
+
+
+                <div class="account-bottom">
+
+                    <p>
+                        Don't have an account?
+
+                        <a href="/createaccount">
+                            Create account
+                        </a>
+                    </p>
+
+                </div>
+
+
+                <div class="account-divider">
+
+                    <span>OR</span>
+
+                </div>
+
+
+                <a href="/shop" class="account-shop">
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                    Continue shopping
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

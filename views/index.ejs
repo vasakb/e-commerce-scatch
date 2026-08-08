@@ -6,39 +6,115 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Scatch | Premium Bags</title>
+    <title>Scatch | Premium Handbags</title>
 
     <link rel="stylesheet" href="/stylesheets/index.css">
+    <link rel="stylesheet" href="/stylesheets/errormessages.css">
 
+    <!-- Poppins -->
     <link
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
-        rel="stylesheet">
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
 
+    <!-- Font Awesome -->
     <link
         rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
 
 </head>
+
 
 <body>
 
 
-<!-- ================= NAVBAR ================= -->
+<!-- =========================================================
+     NAVBAR
+========================================================= -->
 
 <nav>
+
+
+    <!-- LOGO -->
 
     <div class="logo">
 
         <div class="logo-icon">
-            S
+
+            <svg viewBox="0 0 120 120">
+
+                <defs>
+
+                    <linearGradient
+                        id="logoGradient"
+                        x1="0%"
+                        y1="0%"
+                        x2="100%"
+                        y2="100%"
+                    >
+
+                        <stop
+                            offset="0%"
+                            stop-color="#5b5ce2"
+                        />
+
+                        <stop
+                            offset="100%"
+                            stop-color="#7778ee"
+                        />
+
+                    </linearGradient>
+
+                </defs>
+
+
+                <rect
+                    x="18"
+                    y="25"
+                    width="80"
+                    height="72"
+                    rx="16"
+                    fill="url(#logoGradient)"
+                />
+
+
+                <path
+                    d="M38 35 C38 15 78 15 78 35"
+                    stroke="#5b5ce2"
+                    stroke-width="6"
+                    fill="none"
+                />
+
+
+                <text
+                    x="58"
+                    y="75"
+                    text-anchor="middle"
+                    font-size="42"
+                    fill="white"
+                    font-family="Poppins"
+                    font-weight="700"
+                >
+
+                    S
+
+                </text>
+
+            </svg>
+
         </div>
+
 
         <h2>Scatch</h2>
 
     </div>
 
 
-    <div class="nav-links">
+
+    <!-- NAVIGATION -->
+
+    <div class="nav-center">
 
         <a href="/">Home</a>
 
@@ -51,94 +127,167 @@
     </div>
 
 
-    <div class="nav-actions">
 
-        <a href="/shop" class="nav-icon">
+    <!-- RIGHT SIDE -->
+
+    <div class="nav-right">
+
+        <a
+            href="/shop"
+            class="nav-icon"
+            title="Shop">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+        </a>
+
+
+        <a
+            href="/cart"
+            class="nav-icon"
+            title="Cart"
+        >
+
             <i class="fa-solid fa-bag-shopping"></i>
+
         </a>
 
-        <a href="/cart" class="nav-icon">
-            <i class="fa-solid fa-cart-shopping"></i>
-        </a>
 
-        <a href="/" class="login-btn">
-            Login
+        <a href="/account" class="nav-icon" title="My Account">
+            
+            <i class="fa-regular fa-user"></i>
+
         </a>
 
     </div>
 
+
 </nav>
 
+<% if(error.length>0){ %>
+        <div class="error_msg">
+            <%=error%>
+        </div>
+    <% }%>
 
 
-<!-- ================= HERO ================= -->
+
+<!-- =========================================================
+     HERO SECTION
+========================================================= -->
 
 <section class="hero">
 
 
+    <!-- LEFT SIDE -->
+
     <div class="hero-content">
 
-        <span class="small-title">
+
+        <p class="eyebrow">
             NEW SEASON COLLECTION
-        </span>
-
-
-        <h1>
-            Carry Your
-            <span>Style.</span>
-        </h1>
-
-
-        <p>
-            Discover thoughtfully designed handbags
-            made to elevate every outfit and every
-            occasion.
         </p>
 
 
+        <h1>
+
+            Carry Your
+
+            <span>Style.</span>
+
+        </h1>
+
+
+        <p class="hero-description">
+
+            Discover thoughtfully designed handbags
+            made to elevate every outfit and every
+            occasion.
+
+        </p>
+
+
+
+        <!-- BUTTONS -->
+
         <div class="hero-buttons">
 
-            <a href="/shop" class="primary-btn">
+
+            <a
+                href="/shop"
+                class="primary-btn"
+            >
+
                 Shop Now
+
                 <i class="fa-solid fa-arrow-right"></i>
+
             </a>
 
-            <a href="/allproducts" class="secondary-btn">
+
+            <a
+                href="/allproducts"
+                class="secondary-btn"
+            >
+
                 Explore Collection
+
             </a>
 
-        </div>
-
-
-        <div class="hero-info">
-
-            <div>
-                <strong>500+</strong>
-                <span>Products</span>
-            </div>
-
-            <div>
-                <strong>4.8</strong>
-                <span>Customer Rating</span>
-            </div>
-
-            <div>
-                <strong>20%</strong>
-                <span>Special Offers</span>
-            </div>
 
         </div>
+
+
+
+        <!-- STATS -->
+
+        <div class="stats">
+
+
+            <div class="stat">
+
+                <h3>100+</h3>
+
+                <p>Products</p>
+
+            </div>
+
+
+            <div class="stat">
+
+                <h3>4.8</h3>
+
+                <p>Customer Rating</p>
+
+            </div>
+
+
+            <div class="stat">
+
+                <h3>20%</h3>
+
+                <p>Special Offers</p>
+
+            </div>
+
+
+        </div>
+
 
     </div>
 
 
 
-    <!-- ================= HERO IMAGE ================= -->
+    <!-- =====================================================
+         RIGHT IMAGE
+    ====================================================== -->
 
     <div class="hero-image">
 
 
-        <div class="discount-circle">
+        <!-- OFFER -->
+
+        <div class="offer">
 
             <strong>20%</strong>
 
@@ -147,299 +296,141 @@
         </div>
 
 
-        <div class="image-background"></div>
 
+        <!-- IMAGE BACKGROUND -->
+
+        <div class="image-circle"></div>
+
+
+
+        <!-- HERO IMAGE -->
 
         <img
-            src="/images/hero-bag.png"
-            alt="Premium handbag">
+            src="/images/uploads/purplebag.png"
+            alt="Premium handbag"
+        >
 
 
-        <div class="floating-card">
 
-            <div class="mini-icon">
-                <i class="fa-solid fa-star"></i>
-            </div>
+        <!--SMALL LABEL 
 
-            <div>
+        <div class="image-label">
 
-                <strong>Premium Quality</strong>
+            <span class="dot"></span>
 
-                <span>Made for you</span>
+            New Collection
 
-            </div>
-
-        </div>
+        </div>-->
 
 
     </div>
+
 
 </section>
 
 
 
-<!-- ================= FEATURES ================= -->
+<!-- =========================================================
+     FEATURES
+========================================================= -->
 
 <section class="features">
 
 
-    <div class="section-heading">
-
-        <span>WHY SCATCH</span>
-
-        <h2>
-            Everything you need,
-            <br>
-            all in one place.
-        </h2>
-
-    </div>
+    <div class="feature">
 
 
-    <div class="feature-grid">
+        <div class="feature-icon">
 
-
-        <div class="feature-card">
-
-            <div class="feature-icon">
-                <i class="fa-solid fa-gem"></i>
-            </div>
-
-            <h3>
-                Premium Quality
-            </h3>
-
-            <p>
-                Carefully selected products
-                made with quality materials.
-            </p>
+            <i class="fa-solid fa-truck-fast"></i>
 
         </div>
 
-
-
-        <div class="feature-card">
-
-            <div class="feature-icon">
-                <i class="fa-solid fa-truck-fast"></i>
-            </div>
-
-            <h3>
-                Fast Delivery
-            </h3>
-
-            <p>
-                Get your favourite products
-                delivered right to your doorstep.
-            </p>
-
-        </div>
-
-
-
-        <div class="feature-card">
-
-            <div class="feature-icon">
-                <i class="fa-solid fa-shield-halved"></i>
-            </div>
-
-            <h3>
-                Secure Shopping
-            </h3>
-
-            <p>
-                Your shopping experience
-                is simple, safe and reliable.
-            </p>
-
-        </div>
-
-
-
-        <div class="feature-card">
-
-            <div class="feature-icon">
-                <i class="fa-solid fa-heart"></i>
-            </div>
-
-            <h3>
-                Made With Love
-            </h3>
-
-            <p>
-                Products selected to match
-                your everyday lifestyle.
-            </p>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-<!-- ================= COLLECTION ================= -->
-
-<section class="collection">
-
-
-    <div class="collection-heading">
 
         <div>
 
-            <span>OUR COLLECTION</span>
+            <h4>Free Shipping</h4>
 
-            <h2>
-                Find your perfect bag.
-            </h2>
+            <p>On orders above ₹999</p>
 
         </div>
 
 
-        <a href="/allproducts">
-            View All
-            <i class="fa-solid fa-arrow-right"></i>
-        </a>
+    </div>
+
+
+
+    <div class="feature">
+
+
+        <div class="feature-icon">
+
+            <i class="fa-solid fa-shield-halved"></i>
+
+        </div>
+
+
+        <div>
+
+            <h4>Secure Payment</h4>
+
+            <p>100% secure checkout</p>
+
+        </div>
+
 
     </div>
 
 
-    <div class="collection-grid">
+
+    <div class="feature">
 
 
-        <a href="/shop" class="collection-card large-card">
+        <div class="feature-icon">
 
-            <img
-                src="/images/uploads/collection1.jpg"
-                alt="Handbags">
+            <i class="fa-solid fa-rotate-left"></i>
 
-            <div class="collection-overlay">
-
-                <span>01</span>
-
-                <h3>
-                    Everyday Bags
-                </h3>
-
-                <p>
-                    Simple. Elegant. Effortless.
-                </p>
-
-            </div>
-
-        </a>
+        </div>
 
 
+        <div>
 
-        <a href="/discountedproducts" class="collection-card">
+            <h4>Easy Returns</h4>
 
-            <img
-                src="/images/uploads/collection2.jpg"
-                alt="Discounted bags">
+            <p>7 day return policy</p>
 
-            <div class="collection-overlay">
+        </div>
 
-                <span>02</span>
-
-                <h3>
-                    Special Offers
-                </h3>
-
-                <p>
-                    Up to 20% OFF
-                </p>
-
-            </div>
-
-        </a>
-
-
-
-        <a href="/allproducts" class="collection-card">
-
-            <img
-                src="/images/uploads/collection3.jpg"
-                alt="Premium bags">
-
-            <div class="collection-overlay">
-
-                <span>03</span>
-
-                <h3>
-                    Premium Collection
-                </h3>
-
-                <p>
-                    Made to stand out.
-                </p>
-
-            </div>
-
-        </a>
 
     </div>
+
+
+
+    <div class="feature">
+
+
+        <div class="feature-icon">
+
+            <i class="fa-solid fa-headset"></i>
+
+        </div>
+
+
+        <div>
+
+            <h4>Support</h4>
+
+            <p>We're here to help</p>
+
+        </div>
+
+
+    </div>
+
 
 </section>
-
-
-
-<!-- ================= FINAL CTA ================= -->
-
-<section class="final-cta">
-
-    <div>
-
-        <span>
-            READY TO FIND YOUR STYLE?
-        </span>
-
-        <h2>
-            Your next favourite
-            bag is waiting.
-        </h2>
-
-        <a href="/shop">
-            Start Shopping
-            <i class="fa-solid fa-arrow-right"></i>
-        </a>
-
-    </div>
-
-</section>
-
-
-
-<!-- ================= FOOTER ================= -->
-
-<footer>
-
-    <div class="footer-logo">
-        Scatch
-    </div>
-
-    <p>
-        Premium bags for your everyday style.
-    </p>
-
-    <div class="footer-links">
-
-        <a href="/">Home</a>
-
-        <a href="/shop">Shop</a>
-
-        <a href="/allproducts">Collections</a>
-
-        <a href="/discountedproducts">Offers</a>
-
-    </div>
-
-    <span class="copyright">
-        © 2026 Scatch. All rights reserved.
-    </span>
-
-</footer>
 
 
 </body>
+
 </html>
