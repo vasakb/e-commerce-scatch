@@ -27,6 +27,7 @@ router.get("/",(req,res)=>{
     res.render("index",{error:error});
 });
 
+
 router.get("/shop",isLoggedIn,async(req,res)=>{
 
     /*req={
@@ -332,6 +333,7 @@ router.get("/searchproduct",async(req,res)=>{
         sucess:sucess
     })
 })
+
 
 module.exports=router; //router will be exported to all the other files
 
