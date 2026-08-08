@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart</title>
+
+    <link rel="stylesheet" href="/stylesheets/cart.css">
+    
+
+    <link
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    rel="stylesheet">
+</head>
+<body>
+
+    
+
+<div class="cart-container">
+    
+
+    <!-- LEFT -->
+    <div class="cart-left">
+
+        <% user.cart.forEach((item)=>{ %>
+
+        <div class="cart-card">
+
+            <div class="product-image">
+                <img src="/images/uploads/<%= item.product.image %>">
+            </div>
+
+            <div class="product-details">
+
+                <div class="product-info">
+
+                    <h2><%= item.product.name %></h2>
+
+                    <div class="price-row">
+
+                        <span class="price">₹<%= item.product.price %></span>
+
+                        <!--<span class="old-price">₹1600</span>-->
+
+                        <span class="discount"><%=item.product.discount%>%OFF</span>
+
+                    </div>
+
+                </div>
+
+                <div class="quantity">
+
+                    <a href="/decreasequantity/<%=item.product._id%>">
+                        <button>-</button>
+                    </a>
+                    
+
+                    <span><%=item.quantity%></span>
+                    
+                    <a href="/increasequantity/<%=item.product._id%>">
+                        <button>+</button>
+                    </a>
+                    
+                </div>
+
+            </div>
+
+        </div>
+
+        <% }) %>
+
+    <!-- RIGHT -->
+
+    <div class="cart-right">
+
+        <div class="summary">
+
+            <h2>Price Details</h2>
+
+            <div class="row">
+                <span>Total MRP</span>
+                <span><%=sum_amt_without_discount%></span>
+            </div>
+
+            <div class="row">
+                <span>Total price with Discount</span>
+                <span class="green">-₹<%=sum_amt_with_discount%></span>
+            </div>
+
+            <div class="row">
+                <span>Platform Fee</span>
+                <span>₹20</span>
+            </div>
+
+            <div class="row">
+                <span>Shipping</span>
+                <span class="green">FREE</span>
+            </div>
+
+            <hr>
+
+            <div class="total">
+
+                <span>Total Amount</span>
+
+                <span>₹<%=Total_amount%></span>
+
+            </div>
+
+            <button class="checkout">
+                Proceed To Checkout
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scatch</title>
+
+    <link rel="stylesheet" href="/stylesheets/index.css">
+    <link rel="stylesheet" href="/stylesheets/errormessages.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<nav>
+    <h2>Scatch</h2>
+</nav>
+
+
+
+<div class="container">
+
+    <% if(error.length>0){ %>
+        <div class="error_msg">
+            <%=error%>
+        </div>
+    <% }%>
+
+    <!-- Left Side -->
+    <div class="left">
+
+        <h1>Welcome to <span>Scatch</span></h1>
+        <p>Create your account and start shopping.</p>
+
+        <form action="/users/create" method="POST">
+
+            <input type="text" name="fullname" placeholder="Full Name" required>
+
+            <input type="email" name="email" placeholder="Email Address" required>
+
+            <input type="password" name="password" placeholder="Password" required>
+
+            <button>Create Account</button>
+
+        </form>
+
+    </div>
+
+    <!-- Right Side -->
+
+    <div class="right">
+
+        <h1>Welcome Back</h1>
+        <p>Login to continue shopping.</p>
+
+        <form action="/users/login" method="POST">
+
+            <input type="email" name="email" placeholder="Email Address" required>
+
+            <input type="password" name="password" placeholder="Password" required>
+
+            <button>Login</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

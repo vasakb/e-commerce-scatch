@@ -1,0 +1,354 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins",sans-serif;
+}
+
+body{
+    background:#f5f7fb;
+    color:#222;
+}
+
+/* ================= NAVBAR ================= */
+
+nav{
+    height:80px;
+    background:#fff;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 60px;
+    box-shadow:0 2px 10px rgba(0,0,0,.05);
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.logo h2{
+    font-size:30px;
+    font-weight:700;
+}
+
+.search{
+    width:420px;
+    height:48px;
+    background:#f2f4f8;
+    border-radius:30px;
+    display:flex;
+    align-items:center;
+    padding:0 18px;
+}
+
+.search > i{
+    color:#777;
+    margin-right:12px;
+}
+
+.search input{
+    width:100%;
+    border:none;
+    outline:none;
+    background:transparent;
+    font-size:15px;
+}
+
+.search button{
+    border:none;
+    background:none;
+    cursor:pointer;
+    color:#777;
+    font-size:16px;
+}
+
+/* ================= NAVIGATION LINKS ================= */
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:25px;
+    list-style:none;
+}
+
+.nav-links li {
+    list-style:none;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#333;
+    font-size:16px;
+    font-weight:500;
+    padding:10px 16px;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    transition:all .3s ease;
+}
+
+.nav-links a:hover{
+    background:#eef2ff;
+    color:#5b5ce2;
+}
+
+.nav-links i{
+    font-size:18px;
+}
+
+/* ================= SHOP ================= */
+
+.shop{
+    display:flex;
+    gap:35px;
+    padding:40px 60px;
+    align-items:flex-start;
+}
+
+/* ================= SIDEBAR ================= */
+
+/* ================= SIDEBAR ================= */
+
+.sidebar{
+    width:250px;
+    background:#fff;
+    border-radius:18px;
+    padding:25px;
+    box-shadow:0 8px 20px rgba(0,0,0,.06);
+    height:fit-content;
+}
+
+.sidebar h3{
+    margin-bottom:15px;
+    font-size:20px;
+}
+
+/* ================= SORT LINKS ================= */
+
+.sidebar > a{
+    display:block;
+    text-decoration:none;
+    color:#333;
+    font-size:15px;
+    font-weight:500;
+    padding:10px 12px;
+    margin-bottom:6px;
+    border-radius:8px;
+    transition:all .3s ease;
+}
+
+.sidebar > a:hover{
+    background:#eef2ff;
+    color:#5b5ce2;
+    padding-left:16px;
+}
+
+/* ================= COLLECTIONS ================= */
+
+.sidebar ul{
+    list-style:none;
+    padding:0;
+    margin:0;
+}
+
+.sidebar li{
+    padding:10px 0;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.sidebar li:hover{
+    color:#5b5ce2;
+    padding-left:8px;
+}
+
+/* Collection links */
+
+.sidebar ul a{
+    text-decoration:none;
+    color:#333;
+    font-size:15px;
+}
+
+.sidebar ul a:hover{
+    color:#5b5ce2;
+}
+
+/* ================= DIVIDER ================= */
+
+.divider{
+    margin:25px 0;
+    border-top:1px solid #eee;
+}
+
+/* ================= PRODUCTS ================= */
+
+.products{
+    flex:1;
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+    gap:30px;
+}
+
+/* ================= CARD ================= */
+
+.card{
+    background:#fff;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+    transition:.3s;
+    display:flex;
+    flex-direction:column;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+/* ================= IMAGE ================= */
+
+.image{
+    position:relative;
+    width:100%;
+    height:250px;
+    background:#fff;
+    overflow:hidden;
+}
+
+.image img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    display:block;
+    padding:15px;
+}
+
+/* ================= BADGE ================= */
+
+.badge{
+    position:absolute;
+    top:15px;
+    left:15px;
+    background:#ff4d4d;
+    color:#fff;
+    padding:8px 14px;
+    border-radius:25px;
+    font-size:13px;
+    font-weight:600;
+    z-index:2;
+}
+
+/* ================= DETAILS ================= */
+
+.details{
+    padding:18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-top:1px solid #eee;
+}
+
+.details h3{
+    font-size:18px;
+    margin-bottom:6px;
+}
+
+.details p{
+    color:#5b5ce2;
+    font-size:18px;
+    font-weight:700;
+}
+
+/* ================= BUTTON ================= */
+
+.details button{
+    width:45px;
+    height:45px;
+    border:none;
+    border-radius:50%;
+    background:#5b5ce2;
+    color:#fff;
+    font-size:18px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.details button:hover{
+    background:#4344d4;
+    transform:rotate(90deg);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1000px){
+
+    nav{
+        padding:20px;
+        flex-wrap:wrap;
+        height:auto;
+        gap:20px;
+    }
+
+    .search{
+        width:100%;
+        order:3;
+    }
+
+    .nav-links{
+        width:100%;
+        justify-content:center;
+        flex-wrap:wrap;
+        gap:12px;
+    }
+
+    .shop{
+        flex-direction:column;
+        padding:25px;
+    }
+
+    .sidebar{
+        width:100%;
+    }
+
+    .products{
+        grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+    }
+
+}
+
+@media(max-width:650px){
+
+    .logo h2{
+        font-size:24px;
+    }
+
+    .products{
+        grid-template-columns:1fr;
+    }
+
+    .card{
+        max-width:340px;
+        margin:auto;
+    }
+
+    .image{
+        height:220px;
+    }
+
+    .nav-links{
+        gap:8px;
+    }
+
+    .nav-links a{
+        font-size:14px;
+        padding:8px 12px;
+    }
+
+}

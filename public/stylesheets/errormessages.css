@@ -1,0 +1,40 @@
+.error_msg{
+    position: fixed;
+
+    top: 20px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    background-color: #ef4444;
+    color: #fff;
+
+    padding: 14px 28px;
+
+    border-radius: 8px;
+
+    font-size: 15px;
+    font-weight: 500;
+
+    box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+
+    z-index: 9999;
+
+    white-space: nowrap;
+
+    animation: slideDown 0.4s ease forwards;
+}
+
+@keyframes slideDown{
+
+    0%{
+        opacity: 0;
+        transform: translate(-50%, -30px);
+    }
+
+    100%{
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+
+}

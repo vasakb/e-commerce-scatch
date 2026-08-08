@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Scatch | Shop</title>
+
+    <link rel="stylesheet" href="/stylesheets/shop.css">
+    <link rel="stylesheet" href="/stylesheets/sucessmsg.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"/>
+
+</head>
+
+<body>
+    <% if(sucess.length>0){ %>
+        <div class="sucess_msg">
+            <%=sucess%>
+        </div>
+    <% }%>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav>
+
+        <div class="logo">
+
+            <svg width="46" height="46" viewBox="0 0 120 120">
+
+                <defs>
+                    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#4F8EF7"/>
+                        <stop offset="100%" stop-color="#8B5CF6"/>
+                    </linearGradient>
+                </defs>
+
+                <rect
+                    x="18"
+                    y="25"
+                    width="80"
+                    height="72"
+                    rx="16"
+                    fill="url(#grad)"
+                />
+
+                <path
+                    d="M38 35 C38 15 78 15 78 35"
+                    stroke="#1E275F"
+                    stroke-width="6"
+                    fill="none"
+                />
+
+                <text
+                    x="58"
+                    y="75"
+                    text-anchor="middle"
+                    font-size="42"
+                    fill="white"
+                    font-family="Poppins"
+                    font-weight="700">
+
+                    S
+
+                </text>
+
+            </svg>
+
+            <h2>Scatch</h2>
+
+        </div>
+
+        <form action="/searchproduct" method="GET" class="search">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search bags...">
+
+            <button type="submit">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+
+        </form>
+
+        <ul class="nav-links">
+            <li> 
+                <a href="/cart"> <i class="fa-solid fa-cart-shopping"></i> Cart </a>
+            </li>
+
+            <li>
+                <a href="/shop">Shop    </a>
+            </li>
+
+            <li>
+                <a href="/account">My Account</a>
+            </li>
+
+            <li> 
+                <a href="/logout">Logout</a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+
+    <!-- ================= SHOP ================= -->
+
+    <section class="shop">
+
+        <!-- Sidebar -->
+
+        <aside class="sidebar">
+
+            <h3>Sort By</h3>
+
+            <a href="/sortproducts?sort=Popular">
+                Popular
+            </a>
+
+            <a href="/sortproducts?sort=Newest">
+                Newest
+            </a>
+
+            <a href="/sortproducts?sort=low-high">
+                Price : Low → High
+            </a>
+
+            <a href="/sortproducts?sort=high-low">
+                Price : High → Low
+            </a>
+
+            <div class="divider"></div>
+
+            <h3>Collections</h3>
+
+            <ul>
+
+                <li>New Collection</li>
+
+                <a href="/allproducts">
+                    <li>All Products</li>
+                </a>
+
+                <a href="/discountedproducts">
+                    <li>Discounted Products</li>
+                </a>
+
+            </ul>
+
+            <div class="divider"></div>
+
+            <h3>Filters</h3>
+
+            <ul>
+                <li>Availability</li>
+                <li>Discount</li>
+            </ul>
+
+        </aside>
+        
+
+        <!-- Products -->
+
+        <section class="products">
+            
+            <% products.forEach((prod)=>{ %>
+            
+                <div class="card">
+
+                    <a href="/productdetails/<%=prod._id%>">
+                        <div class="image">
+                            <span class="badge"><%=prod.discount%>%</span>
+                            <img src="/images/uploads/<%= prod.image %>" alt="<%= prod.name %>" alt="<%= prod.name %>">
+                        </div>
+                    </a>
+
+                    <div class="details">
+                        <div>
+                            <h3><%=prod.name%></h3>
+                            <p>₹<%=prod.price%></p>
+                        </div>
+                    
+                    <a href="/addtocart/<%=prod._id%>">
+                        <button>
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </a>
+
+                    </div>
+
+                </div>
+            
+            <% })%>
+
+        </section>
+
+    </section>
+
+</body>
+</html>

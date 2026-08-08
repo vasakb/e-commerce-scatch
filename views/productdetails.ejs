@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title><%= product.name %></title>
+
+    <link rel="stylesheet" href="/stylesheets/productdetails.css">
+    
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+        <div class="logo">
+            SCATCH.
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/">HOME</a>
+            <a href="/shop">COLLECTION</a>
+            <a href="#">ABOUT</a>
+            <a href="#">CONTACT</a>
+
+        </div>
+
+        <div class="nav-icons">
+
+            <span>⌕</span>
+            <span>♙</span>
+            <span>🛍</span>
+
+        </div>
+
+    </nav>
+
+
+    <!-- PRODUCT DETAILS -->
+
+    <!--product document is available
+    
+    product={
+        name:"zaara bag",
+        price:1200,
+        image: 'fd5e9a943a2d863731fba195.jpeg',
+        box1image: '3ea548c19604dd8028714ab3.jpeg',
+        box2image: '6063b02f9446ffd1024c7932.png',
+        box3image: '36217fb593df4ee2490b93c4.png',
+        box4image: 'dc3b4d3d8ace917670b51f31.png',
+        discount:12,
+        etc...
+        
+    }*/ -->
+
+    <div class="product-container">
+
+
+        <!-- LEFT SIDE -->
+
+        <div class="product-left">
+
+
+            <!-- SMALL BOXES -->
+
+            <div class="small-boxes">
+
+                <div class="image-box">
+
+                    <img src="/images/uploads/<%=product.box1image%>" >
+                    
+                </div>
+
+                <div class="image-box">
+                    
+                    <img src="/images/uploads/<%=product.box2image%>" >
+                    
+                </div>
+
+                <div class="image-box">
+                    <img src="/images/uploads/<%=product.box3image%>" >
+                </div>
+
+                <div class="image-box">
+                    <img src="/images/uploads/<%=product.box4image%>" >
+                </div>
+
+            </div>
+
+
+            <!-- MAIN BOX -->
+
+            <div class="main-image-box">
+
+                <span>
+                    <img src="/images/uploads/<%=product.image%>" >
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+
+        <div class="product-right">
+
+
+            <!-- PRODUCT NAME -->
+
+            <h1>
+                <%= product.name %>
+            </h1>
+
+
+            <!-- RATING -->
+
+            <div class="rating">
+
+                <span>★</span>
+                <span>★</span>
+                <span>★</span>
+                <span>★</span>
+                <span>★</span>
+
+                <span class="reviews">
+                    (122)
+                </span>
+
+            </div>
+
+
+            <!-- PRICE -->
+
+            <h2 class="price">
+                ₹<%= product.price %>
+            </h2>
+
+
+            <!-- BRAND -->
+
+            <p class="brand">
+                By <%= product.brand %>
+            </p>
+
+
+            <!-- DISCOUNT -->
+
+            <p class="discount">
+                <%= product.discount %>% OFF
+            </p>
+
+
+            <!-- ADD TO CART -->
+
+            <a href="/addtocart/<%= product._id %>">
+
+                <button class="add-cart">
+                    ADD TO CART
+                </button>
+
+            </a>
+
+
+            <!-- PRODUCT INFORMATION -->
+
+            <div class="product-info">
+
+                <p>
+                    100% Original product.
+                </p>
+
+                <p>
+                    Cash on delivery is available on this product.
+                </p>
+
+                <p>
+                    Easy return and exchange policy within 7 days.
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+    
+    <script src="/javascript/imageswitching.js"></script>
+
+</body>
+
+</html>

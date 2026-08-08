@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Discounted Products | Scatch</title>
+
+    <link rel="stylesheet" href="/stylesheets/discountedproducts.css">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+</head>
+
+<body>
+
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav>
+
+        <div class="logo">
+            Scatch
+        </div>
+
+        <div class="nav-links">
+
+            <a href="#">
+                All Products
+            </a>
+
+            <a href="#" class="active">
+                Discounted Products
+            </a>
+
+            <a href="#">
+                Create Product
+            </a>
+
+        </div>
+
+        <div class="admin-name">
+            Admin Panel
+        </div>
+
+    </nav>
+
+
+
+    <!-- ================= MAIN ================= -->
+
+    <div class="container">
+
+
+        <!-- ================= SIDEBAR ================= -->
+
+        <aside class="sidebar">
+
+            <h3>
+                Admin Panel
+            </h3>
+
+            <a href="#">
+                All Products
+            </a>
+
+            <a href="#" class="active">
+                Discounted Products
+            </a>
+
+            <a href="#">
+                Create Product
+            </a>
+
+        </aside>
+
+
+
+        <!-- ================= CONTENT ================= -->
+
+        <main class="content">
+
+
+            <!-- PAGE HEADING -->
+
+            <div class="discount-heading">
+
+                <div>
+
+                    <h1>
+                        Discounted Products
+                    </h1>
+
+                    <p>
+                        Products currently available with discounts.
+                    </p>
+
+                </div>
+
+                <div class="sale-symbol">
+                    %
+                </div>
+
+            </div>
+
+
+
+            <!-- ================= PRODUCTS ================= -->
+
+            <div class="discount-grid">
+
+
+                <% discounted_products.forEach(function(dis_product){ %>
+
+
+                    <div class="discount-card">
+
+
+                        <!-- IMAGE -->
+
+                        <div class="discount-image">
+
+                            <img
+                                src="/images/uploads/<%= dis_product.image %>"
+                                alt="<%= dis_product.name %>"
+                            >
+
+
+                            <!-- DISCOUNT BADGE -->
+
+                            <div class="discount-badge">
+
+                                <span>
+                                    <%= dis_product.discount %>%
+                                </span>
+
+                                <small>
+                                    OFF
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- PRODUCT DETAILS -->
+
+                        <div class="discount-details">
+
+
+                            <h2>
+                                <%= dis_product.name %>
+                            </h2>
+
+
+                            <!-- PRICE -->
+
+                            <div class="price-section">
+
+                                <span class="discount-price">
+
+                                    ₹<%= Math.round(dis_product.price - (dis_product.price * dis_product.discount / 100)) %>
+
+                                </span>
+
+
+                                <span class="original-price">
+
+                                    ₹<%= dis_product.price %>
+
+                                </span>
+
+                            </div>
+
+
+                            <!-- SAVING -->
+
+                            <p class="saving">
+
+                                You save ₹<%= Math.round(dis_product.price * dis_product.discount / 100) %>
+
+                            </p>
+
+                        </div>
+
+
+                    </div>
+
+
+                <% }) %>
+
+
+            </div>
+
+
+        </main>
+
+
+    </div>
+
+
+</body>
+
+</html>

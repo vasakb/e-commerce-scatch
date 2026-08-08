@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Product | Scatch</title>
+
+    <link rel="stylesheet" href="/stylesheets/createProducts.css">
+    <link rel="stylesheet" href="/stylesheets/sucessmsg.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <nav> <h2>Scatch</h2> </nav>
+
+    <% if(sucess.length>0){ %>
+        <div class="sucess_msg">
+            <%=sucess%>
+        </div>
+    <% }%>
+
+    <div class="container">
+
+        <!-- Sidebar -->
+
+        <aside class="sidebar">
+
+            <h3>Admin Panel</h3>
+
+            <a href="#">All Products</a>
+
+            <a href="#">Create Product</a>
+
+        </aside>
+
+
+        <!-- Main Content -->
+
+        <main class="content">
+
+            <div class="card">
+
+                <h1>Create New Product</h1>
+
+                <form action="/products/createProduct" enctype="multipart/form-data" method="POST">
+
+                    <h3>Product Details</h3>
+
+                    <label>Product Image</label>
+
+                    <input type="file" name="image">
+                    <input type="file" name="box1image">
+                    <input type="file" name="box2image">
+                    <input type="file" name="box3image">
+                    <input type="file" name="box4image">
+
+                    <div class="row">
+
+                        <input type="text" name="name" placeholder="Product Name">
+
+                        <input type="number" name="price" placeholder="Price">
+
+                    </div>
+
+                    <input type="number" name="discount" placeholder="Discount (%)">
+
+                
+                    <h3>Display Colors</h3>
+
+                    <div class="row">
+
+                        <input type="text" name="bgcolor" placeholder="Background Color">
+
+                        <input type="text" name="panelcolor" placeholder="Panel Color">
+
+                    </div>
+
+                    <input type="text" name="textcolor" placeholder="Text Color">
+
+                    <button>Create Product</button>
+
+                </form>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
