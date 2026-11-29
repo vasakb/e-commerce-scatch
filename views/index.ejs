@@ -10,6 +10,7 @@
 
     <link rel="stylesheet" href="/stylesheets/index.css">
     <link rel="stylesheet" href="/stylesheets/errormessages.css">
+    <link rel="stylesheet" href="/stylesheets/sucessmsg.css">
 
     <!-- Poppins -->
     <link
@@ -33,12 +34,11 @@
      NAVBAR
 ========================================================= -->
 
-<nav>
-
+<nav class="main-nav">
 
     <!-- LOGO -->
 
-    <div class="logo">
+    <a href="/" class="logo">
 
         <div class="logo-icon">
 
@@ -96,19 +96,16 @@
                     font-family="Poppins"
                     font-weight="700"
                 >
-
                     S
-
                 </text>
 
             </svg>
 
         </div>
 
-
         <h2>Scatch</h2>
 
-    </div>
+    </a>
 
 
 
@@ -116,13 +113,15 @@
 
     <div class="nav-center">
 
-        <a href="/">Home</a>
+        <a href="/" class="active">Home</a>
 
         <a href="/shop">Shop</a>
 
         <a href="/allproducts">Collections</a>
 
         <a href="/discountedproducts">Offers</a>
+
+        <a href="/contact">Contact</a>
 
     </div>
 
@@ -135,10 +134,9 @@
         <a
             href="/shop"
             class="nav-icon"
-            title="Shop">
-
+            title="Search"
+        >
             <i class="fa-solid fa-magnifying-glass"></i>
-
         </a>
 
 
@@ -147,28 +145,47 @@
             class="nav-icon"
             title="Cart"
         >
-
             <i class="fa-solid fa-bag-shopping"></i>
-
         </a>
 
 
-        <a href="/account" class="nav-icon" title="My Account">
-            
+        <a
+            href="/account"
+            class="nav-icon"
+            title="My Account"
+        >
             <i class="fa-regular fa-user"></i>
-
         </a>
 
     </div>
 
-
 </nav>
 
-<% if(error.length>0){ %>
-        <div class="error_msg">
-            <%=error%>
-        </div>
-    <% }%>
+
+
+<!-- =========================================================
+     ERROR MESSAGE AND SUCESS MESSAGE
+========================================================= -->
+
+<% if(error && error.length > 0){ %>
+
+    <div class="home-error">
+
+        <%= error[0] %>
+
+    </div>
+
+<% } %>
+
+<% if(sucess && sucess.length > 0){ %>
+
+    <div class="home-error">
+
+        <%= sucess[0] %>
+
+    </div>
+
+<% } %>
 
 
 
@@ -179,10 +196,9 @@
 <section class="hero">
 
 
-    <!-- LEFT SIDE -->
+    <!-- LEFT -->
 
     <div class="hero-content">
-
 
         <p class="eyebrow">
             NEW SEASON COLLECTION
@@ -207,11 +223,9 @@
         </p>
 
 
-
         <!-- BUTTONS -->
 
         <div class="hero-buttons">
-
 
             <a
                 href="/shop"
@@ -234,15 +248,12 @@
 
             </a>
 
-
         </div>
-
 
 
         <!-- STATS -->
 
         <div class="stats">
-
 
             <div class="stat">
 
@@ -270,22 +281,16 @@
 
             </div>
 
-
         </div>
-
 
     </div>
 
 
 
-    <!-- =====================================================
-         RIGHT IMAGE
-    ====================================================== -->
+    <!-- RIGHT IMAGE -->
 
     <div class="hero-image">
 
-
-        <!-- OFFER -->
 
         <div class="offer">
 
@@ -296,14 +301,8 @@
         </div>
 
 
-
-        <!-- IMAGE BACKGROUND -->
-
         <div class="image-circle"></div>
 
-
-
-        <!-- HERO IMAGE -->
 
         <img
             src="/images/uploads/purplebag.png"
@@ -311,20 +310,15 @@
         >
 
 
-
-        <!--SMALL LABEL 
-
         <div class="image-label">
 
             <span class="dot"></span>
 
             New Collection
 
-        </div>-->
-
+        </div>
 
     </div>
-
 
 </section>
 
@@ -339,13 +333,11 @@
 
     <div class="feature">
 
-
         <div class="feature-icon">
 
             <i class="fa-solid fa-truck-fast"></i>
 
         </div>
-
 
         <div>
 
@@ -355,20 +347,17 @@
 
         </div>
 
-
     </div>
 
 
 
     <div class="feature">
 
-
         <div class="feature-icon">
 
             <i class="fa-solid fa-shield-halved"></i>
 
         </div>
-
 
         <div>
 
@@ -378,20 +367,17 @@
 
         </div>
 
-
     </div>
 
 
 
     <div class="feature">
 
-
         <div class="feature-icon">
 
             <i class="fa-solid fa-rotate-left"></i>
 
         </div>
-
 
         <div>
 
@@ -401,13 +387,11 @@
 
         </div>
 
-
     </div>
 
 
 
     <div class="feature">
-
 
         <div class="feature-icon">
 
@@ -415,12 +399,504 @@
 
         </div>
 
-
         <div>
 
-            <h4>Support</h4>
+            <h4>Customer Support</h4>
 
             <p>We're here to help</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     SHOP BY CATEGORY
+========================================================= -->
+
+<section class="categories-section">
+
+    <div class="section-heading">
+
+        <p>EXPLORE SCATCH</p>
+
+        <h2>Find Your Perfect Bag</h2>
+
+        <span>
+            Explore styles designed for every moment.
+        </span>
+
+    </div>
+
+
+    <div class="category-grid">
+
+
+        <a href="/allproducts" class="category-card">
+
+            <div class="category-icon">
+
+                <i class="fa-solid fa-bag-shopping"></i>
+
+            </div>
+
+            <div>
+
+                <h3>Everyday Bags</h3>
+
+                <p>
+                    Simple styles for everyday moments.
+                </p>
+
+            </div>
+
+            <i class="fa-solid fa-arrow-right category-arrow"></i>
+
+        </a>
+
+
+
+        <a href="/allproducts" class="category-card">
+
+            <div class="category-icon">
+
+                <i class="fa-solid fa-briefcase"></i>
+
+            </div>
+
+            <div>
+
+                <h3>Work & Office</h3>
+
+                <p>
+                    Sophisticated bags for your workday.
+                </p>
+
+            </div>
+
+            <i class="fa-solid fa-arrow-right category-arrow"></i>
+
+        </a>
+
+
+
+        <a href="/allproducts" class="category-card">
+
+            <div class="category-icon">
+
+                <i class="fa-solid fa-star"></i>
+
+            </div>
+
+            <div>
+
+                <h3>Premium Collection</h3>
+
+                <p>
+                    Elegant pieces for special occasions.
+                </p>
+
+            </div>
+
+            <i class="fa-solid fa-arrow-right category-arrow"></i>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     ABOUT SCATCH
+========================================================= -->
+
+<section class="about-section">
+
+
+    <div class="about-image">
+
+        <div class="about-circle"></div>
+
+        <img
+            src="/images/uploads/contactpagebag.png"
+            alt="Scatch handbag"
+        >
+
+    </div>
+
+
+
+    <div class="about-content">
+
+        <p class="section-label">
+            WHY SCATCH
+        </p>
+
+
+        <h2>
+            Style that stays
+            <span>with you.</span>
+        </h2>
+
+
+        <p>
+
+            At Scatch, we believe a handbag is more than
+            something you carry. It's a part of your everyday
+            style, your personality and your story.
+
+        </p>
+
+
+        <p>
+
+            That's why we bring together carefully selected
+            designs that balance style, comfort and everyday
+            functionality.
+
+        </p>
+
+
+        <a
+            href="/allproducts"
+            class="about-button"
+        >
+
+            Discover Our Collection
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     OFFER BANNER
+========================================================= -->
+
+<section class="offer-section">
+
+    <div class="offer-content">
+
+        <p>
+            LIMITED TIME OFFER
+        </p>
+
+
+        <h2>
+            A little more style,
+            <span>a little less price.</span>
+        </h2>
+
+
+        <span>
+            Discover selected handbags at special prices.
+        </span>
+
+
+        <a
+            href="/discountedproducts"
+            class="offer-button"
+        >
+
+            View Offers
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </a>
+
+    </div>
+
+
+    <div class="offer-decoration">
+
+        <span>20%</span>
+
+        <small>OFF</small>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     SHOPPING EXPERIENCE
+========================================================= -->
+
+<section class="experience-section">
+
+    <div class="section-heading">
+
+        <p>SHOP WITH CONFIDENCE</p>
+
+        <h2>Everything You Need</h2>
+
+        <span>
+            A simple shopping experience from start to finish.
+        </span>
+
+    </div>
+
+
+    <div class="experience-grid">
+
+
+        <div class="experience-card">
+
+            <i class="fa-solid fa-gem"></i>
+
+            <h3>Quality First</h3>
+
+            <p>
+                Carefully selected designs made
+                for style and everyday use.
+            </p>
+
+        </div>
+
+
+
+        <div class="experience-card">
+
+            <i class="fa-solid fa-credit-card"></i>
+
+            <h3>Easy Checkout</h3>
+
+            <p>
+                Simple and secure shopping
+                without unnecessary steps.
+            </p>
+
+        </div>
+
+
+
+        <div class="experience-card">
+
+            <i class="fa-solid fa-heart"></i>
+
+            <h3>Made For You</h3>
+
+            <p>
+                Styles that fit different occasions,
+                outfits and personalities.
+            </p>
+
+        </div>
+
+
+
+        <div class="experience-card">
+
+            <i class="fa-solid fa-comments"></i>
+
+            <h3>We're Here</h3>
+
+            <p>
+                Have questions? Our support team
+                is always ready to help.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     NEWSLETTER
+========================================================= -->
+
+<section class="newsletter-section">
+
+    <div class="newsletter-content">
+
+        <p>STAY IN THE LOOP</p>
+
+        <h2>
+            Don't miss what's new.
+        </h2>
+
+        <span>
+            Get updates about new collections,
+            offers and more.
+        </span>
+
+    </div>
+
+
+    <form class="newsletter-form">
+
+        <input
+            type="email"
+            placeholder="Enter your email address"
+        >
+
+        <button type="submit">
+
+            Subscribe
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </button>
+
+    </form>
+
+</section>
+
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer class="footer">
+
+
+    <div class="footer-main">
+
+
+        <!-- BRAND -->
+
+        <div class="footer-brand">
+
+            <a href="/" class="footer-logo">
+
+                <div class="footer-logo-icon">
+
+                    <svg viewBox="0 0 120 120">
+
+                        <rect
+                            x="18"
+                            y="25"
+                            width="80"
+                            height="72"
+                            rx="16"
+                            fill="#5b5ce2"
+                        />
+
+                        <path
+                            d="M38 35 C38 15 78 15 78 35"
+                            stroke="#5b5ce2"
+                            stroke-width="6"
+                            fill="none"
+                        />
+
+                        <text
+                            x="58"
+                            y="75"
+                            text-anchor="middle"
+                            font-size="42"
+                            fill="white"
+                            font-family="Poppins"
+                            font-weight="700"
+                        >
+                            S
+                        </text>
+
+                    </svg>
+
+                </div>
+
+                <h2>Scatch</h2>
+
+            </a>
+
+
+            <p>
+
+                Thoughtfully designed handbags
+                made to complement your everyday style.
+
+            </p>
+
+
+            <div class="footer-social">
+
+                <a href="#">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <a href="#">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+
+                <a href="#">
+                    <i class="fa-brands fa-pinterest-p"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- SHOP -->
+
+        <div class="footer-column">
+
+            <h3>Shop</h3>
+
+            <a href="/shop">All Products</a>
+
+            <a href="/allproducts">Collections</a>
+
+            <a href="/discountedproducts">Offers</a>
+
+            <a href="/cart">Shopping Cart</a>
+
+        </div>
+
+
+
+        <!-- COMPANY -->
+
+        <div class="footer-column">
+
+            <h3>Company</h3>
+
+            <a href="/">Home</a>
+
+            <a href="/contact">Contact Us</a>
+
+            <a href="/account">My Account</a>
+
+        </div>
+
+
+
+        <!-- HELP -->
+
+        <div class="footer-column">
+
+            <h3>Need Help?</h3>
+
+            <p>
+                <i class="fa-regular fa-envelope"></i>
+                support@scatch.com
+            </p>
+
+            <p>
+                <i class="fa-solid fa-phone"></i>
+                +91 98765 43210
+            </p>
+
+            <p>
+                <i class="fa-regular fa-clock"></i>
+                Mon – Sat, 9 AM – 6 PM
+            </p>
 
         </div>
 
@@ -428,7 +904,26 @@
     </div>
 
 
-</section>
+
+    <div class="footer-bottom">
+
+        <p>
+            © 2026 Scatch. All rights reserved.
+        </p>
+
+
+        <div>
+
+            <span>Privacy Policy</span>
+
+            <span>Terms & Conditions</span>
+
+        </div>
+
+    </div>
+
+
+</footer>
 
 
 </body>

@@ -31,15 +31,20 @@ router.get("/",(req,res)=>{
         url:"/",
         session:{
             flash:{
-                error:["user does not exist"]
+                error:["user does not exist"],
+                sucess:["user created sucessfully"]
             }
         }
     }*/
     
     const error=req.flash("error");
-    res.render("index.ejs",{error:error});
+    const sucess=req.flash("sucess");
+    res.render("index.ejs",{error:error,sucess:sucess});
+
+
 });
 
+//account page or login page
 router.get("/account",(req,res)=>{
     /*req={
         method:GET,
@@ -141,7 +146,7 @@ router.get("/cart",isLoggedIn,async(req,res)=>{
 
 })
 
-router.get("/contact",(req,res)=>{
+router.get("/contact",isLoggedIn,(req,res)=>{
     res.render("contact.ejs");
 })
 
@@ -221,7 +226,7 @@ router.get("/decreasequantity/:prodid",isLoggedIn,async(req,res)=>{
     
 })
 
-router.get("/productdetails/:productid",async(req,res)=>{
+router.get("/productdetails/:productid",isLoggedIn,async(req,res)=>{
     /*req={
     method:GET,
     headers:{---},
@@ -253,7 +258,7 @@ router.get("/productdetails/:productid",async(req,res)=>{
 
 })
 
-router.get("/allproducts",async(req,res)=>{
+router.get("/allproducts",isLoggedIn,async(req,res)=>{
     /*req={
 
         method:GET,
@@ -267,7 +272,7 @@ router.get("/allproducts",async(req,res)=>{
     res.render("All_Products.ejs",{allproducts:allproducts});
 })
 
-router.get("/discountedproducts",async(req,res)=>{
+router.get("/discountedproducts",isLoggedIn,async(req,res)=>{
     /*req={
         method:GET,
         url:"/discountedproducts",
@@ -288,20 +293,23 @@ router.get("/discountedproducts",async(req,res)=>{
 })
 
 
-router.get("/sortproducts",async(req,res)=>{
+router.get("/sortproducts",isLoggedIn,async(req,res)=>{
 
     /*req={
         method:GET,
         headers:{----},
         url:"/sortproducts?sort=low-high",
         body:{},
+        userinfo:{
+            email:"aksharaguru123@gmail.com",
+            userid:"38ynce48..."
+        }
         query:{
             sort:"low-high"
         }
     }*/
 
     let sort=req.query.sort; 
-
 
     // 1 means assending order
     // -1 means descending order
@@ -330,7 +338,7 @@ router.get("/sortproducts",async(req,res)=>{
 })
 
 
-router.get("/searchproduct",async(req,res)=>{
+router.get("/searchproduct",isLoggedIn,async(req,res)=>{
     /*req={
         method:GET,
         headers:{----},
@@ -361,7 +369,7 @@ router.get("/searchproduct",async(req,res)=>{
 })
 
 router.get("/logout",(req,res)=>{
-    req.cookies.token="";
+    res.cookie("token","");
     res.redirect("/");
 })
 

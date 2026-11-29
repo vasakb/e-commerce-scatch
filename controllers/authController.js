@@ -34,7 +34,8 @@ module.exports.createUser= async (req,res)=>{
                 //create and send a cookie
                 let token=generateToken(user);
                 res.cookie("token",token);
-                req.flash("user created sucessfully!!!");
+                req.flash("sucess","user created sucessfully!!!");
+                res.redirect("/");
             })
 
         })
