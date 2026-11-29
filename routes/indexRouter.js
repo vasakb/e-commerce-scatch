@@ -1,5 +1,6 @@
 const express=require('express');
 const router=express.Router();
+const mongoose=require('mongoose');
 const {isLoggedIn}=require('../middlewares/isLoggedIn.js');
 const productModel=require('../models/product.js');
 const userModel=require('../models/user.js');
@@ -21,6 +22,24 @@ const userModel=require('../models/user.js');
     ]
     
 */
+
+router.get("/db-status", async (req, res) => {
+    try {
+        const state = mongoose.connection.readyState;
+        const count = await productModel.countDocuments();
+        res.json({
+            readyState: state, // 1 = connected
+            productCount: count,
+            dbName: mongoose.connection.name,
+            host: mongoose.connection.host
+        });
+    } catch (err) {
+        res.status(500).json({
+            readyState: mongoose.connection.readyState,
+            error: err.message
+        });
+    }
+});
 
 router.get("/",(req,res)=>{
 
