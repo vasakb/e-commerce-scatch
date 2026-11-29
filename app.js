@@ -1,3 +1,4 @@
+require('dotenv').config();
 const express=require('express');
 const app=express();
 const jwt=require('jsonwebtoken');
@@ -39,6 +40,7 @@ app.use(express.json());
 app.use(express.urlencoded({extended:true}));
 app.use(express.static(path.join(__dirname,"public")));
 app.use(cookieParser());
+
 app.use(
     expressSession({
         resave:false,
@@ -60,8 +62,8 @@ app.use("/",indexRouter);
 
 
 
-app.listen(4000,()=>{
-    console.log("the server is waiting fo requests on port 4000!!!");
+app.listen(5000,()=>{
+    console.log("the server is waiting fo requests on port 5000!!!");
 })
 
 
