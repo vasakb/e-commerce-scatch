@@ -57,6 +57,10 @@ router.get("/",(req,res)=>{
     res.render("working fine!!");
 })
 
+router.get("/createaccount",(req,res)=>{
+    res.render("createaccount.ejs");
+})
+
 //creating the user
 router.post("/create",createUser);
 

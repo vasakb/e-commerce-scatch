@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Scatch | Create Account</title>
+
+    <link rel="stylesheet" href="/stylesheets/createaccount.css">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+
+    <!-- ================= CREATE ACCOUNT ================= -->
+
+    <main class="signup-page">
+
+
+        <!-- LEFT SIDE -->
+
+        <section class="signup-left">
+
+            <div class="signup-brand">
+
+                <div class="signup-logo">
+
+                    <svg width="45" height="45" viewBox="0 0 120 120">
+
+                        <defs>
+
+                            <linearGradient
+                                id="signupGradient"
+                                x1="0%"
+                                y1="0%"
+                                x2="100%"
+                                y2="100%">
+
+                                <stop
+                                    offset="0%"
+                                    stop-color="#6c63ff"/>
+
+                                <stop
+                                    offset="100%"
+                                    stop-color="#8b5cf6"/>
+
+                            </linearGradient>
+
+                        </defs>
+
+
+                        <!-- Handle -->
+
+                        <path
+                            d="M38 43 C38 19 82 19 82 43"
+                            fill="none"
+                            stroke="#625BE8"
+                            stroke-width="8"
+                            stroke-linecap="round"
+                        />
+
+
+                        <!-- Bag -->
+
+                        <rect
+                            x="18"
+                            y="32"
+                            width="84"
+                            height="70"
+                            rx="18"
+                            fill="url(#signupGradient)"
+                        />
+
+
+                        <!-- S -->
+
+                        <text
+                            x="60"
+                            y="82"
+                            text-anchor="middle"
+                            font-size="48"
+                            fill="#ffffff"
+                            font-family="Outfit"
+                            font-weight="700"
+                        >
+                            S
+                        </text>
+
+                    </svg>
+
+                </div>
+
+                <h2>Scatch</h2>
+
+            </div>
+
+
+            <div class="signup-message">
+
+                <p class="signup-small-title">
+                    JOIN SCATCH
+                </p>
+
+                <h1>
+                    Your style<br>
+                    starts here.
+                </h1>
+
+                <p>
+                    Create your account and discover
+                    handbags designed to match
+                    your everyday style.
+                </p>
+
+            </div>
+
+
+            <div class="signup-note">
+
+                <i class="fa-solid fa-check"></i>
+
+                <span>Simple. Secure. Stylish.</span>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- RIGHT SIDE -->
+
+        <section class="signup-right">
+
+            <div class="signup-box">
+
+
+                <!-- HEADING -->
+
+                <div class="signup-heading">
+
+                    <h2>Create an account</h2>
+
+                    <p>
+                        Enter your details to get started.
+                    </p>
+
+                </div>
+
+
+
+                <!-- FORM -->
+
+                <form
+                    action="/users/create"
+                    method="POST"
+                    class="signup-form">
+
+
+                    <!-- FULL NAME -->
+
+                    <div class="signup-input-group">
+
+                        <label for="fullname">
+                            Full Name
+                        </label>
+
+                        <div class="signup-input">
+
+                            <i class="fa-regular fa-user"></i>
+
+                            <input
+                                type="text"
+                                id="fullname"
+                                name="fullname"
+                                placeholder="Enter your full name"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- EMAIL -->
+
+                    <div class="signup-input-group">
+
+                        <label for="email">
+                            Email Address
+                        </label>
+
+                        <div class="signup-input">
+
+                            <i class="fa-regular fa-envelope"></i>
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="Enter your email"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="signup-input-group">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <div class="signup-input">
+
+                            <i class="fa-solid fa-lock"></i>
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Create a password"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- TERMS -->
+
+                    <label class="signup-terms">
+
+                        <input
+                            type="checkbox"
+                            required
+                        >
+
+                        <span>
+                            I agree to the terms and conditions
+                        </span>
+
+                    </label>
+
+
+
+                    <!-- BUTTON -->
+
+                    <button
+                        type="submit"
+                        class="signup-button">
+
+                        Create Account
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </button>
+
+
+                </form>
+
+
+
+                <!-- LOGIN -->
+
+                <div class="signup-login">
+
+                    <p>
+                        Already have an account?
+
+                        <a href="/account">
+                            Sign in
+                        </a>
+                    </p>
+
+                </div>
+
+
+
+                <!-- CONTINUE SHOPPING -->
+
+                <a
+                    href="/"
+                    class="signup-back"
+                >
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                    Back to home
+
+                </a>
+
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+</body>
+
+</html>
