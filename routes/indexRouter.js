@@ -24,21 +24,35 @@ const userModel=require('../models/user.js');
 */
 
 router.get("/db-status", async (req, res) => {
+    let outboundIp = "unknown";
     try {
-        const state = mongoose.connection.readyState;
-        const count = await productModel.countDocuments();
-        res.json({
-            readyState: state, // 1 = connected
-            productCount: count,
-            dbName: mongoose.connection.name,
-            host: mongoose.connection.host
-        });
-    } catch (err) {
-        res.status(500).json({
-            readyState: mongoose.connection.readyState,
-            error: err.message
-        });
+        const ipRes = await fetch("https://api.ipify.org?format=json").then(r => r.json());
+        outboundIp = ipRes.ip;
+    } catch (e) {
+        outboundIp = e.message;
     }
+
+    const state = mongoose.connection.readyState;
+    const dbState = mongoose.connection.getDbState ? mongoose.connection.getDbState() : {};
+
+    let productCount = 0;
+    if (state === 1) {
+        try {
+            productCount = await productModel.countDocuments();
+        } catch (e) {
+            productCount = -1;
+        }
+    }
+
+    res.json({
+        readyState: state, // 1 = connected, 0 = disconnected
+        outboundIp: outboundIp,
+        target: dbState.target || "unknown",
+        dbStatus: dbState.status || "unknown",
+        lastError: dbState.lastError || null,
+        dbName: mongoose.connection.name || null,
+        productCount: productCount
+    });
 });
 
 router.get("/",(req,res)=>{
